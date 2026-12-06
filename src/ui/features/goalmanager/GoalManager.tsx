@@ -89,16 +89,21 @@ export function GoalManager(props: Props) {
   }
 
   const pickEmojiOnClick = (emoji: BaseEmoji, event: React.MouseEvent) => {
-    event.stopPropagation()
+  event.stopPropagation()
 
-    const updatedGoal: Goal = {
-      ...goal,
-      icon: emoji.native,
-    }
-
-    saveGoal(updatedGoal)
-    setIsEmojiPickerOpen(false)
+  const updatedGoal: Goal = {
+    ...props.goal,
+    icon: emoji.native ?? props.goal.icon,
+    name: name ?? props.goal.name,
+    targetDate: targetDate ?? props.goal.targetDate,
+    targetAmount: targetAmount ?? props.goal.targetAmount,
   }
+
+  dispatch(updateGoalRedux(updatedGoal))
+  updateGoalApi(props.goal.id, updatedGoal)
+
+  setIsEmojiPickerOpen(false)
+}
 
   const toggleEmojiPicker = () => {
     setIsEmojiPickerOpen((previous) => !previous)
